@@ -22,9 +22,5 @@ export const GAME_CONFIG = {
   },
   AUDIO: {
     AUTO_PLAY: true,
-    // Voces disponibles
-    // Male Voices: "es-ES-Chirp3-HD-Algenib", "es-ES-Chirp-HD-D"
-    // Female Voices: "es-ES-Chirp-HD-F", "es-ES-Chirp3-HD-Zephyr"
-    VOICE: "es-ES-Chirp3-HD-Zephyr",
   },
 };

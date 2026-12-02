@@ -5,6 +5,7 @@ import { type NextRequest, NextResponse } from "next/server"
 
 import { GAME_PROMPTS } from "@/lib/prompts"
 import { GAME_CONFIG } from "@/lib/consts"
+import { STORY_MODEL } from "@/lib/models"
 import type { GenerateHistoryRequest } from "@/lib/types"
 
 
@@ -27,7 +28,7 @@ export async function POST(req: NextRequest) {
         })
 
         const { text } = await generateText({
-            model: google("gemini-2.0-flash-lite-001"),
+            model: google(STORY_MODEL),
             prompt
         })
 

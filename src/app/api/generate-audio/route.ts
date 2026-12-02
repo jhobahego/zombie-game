@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { TextToSpeechClient, protos } from "@google-cloud/text-to-speech";
-import { GAME_CONFIG } from "@/lib/consts";
 import { ensureGCloudKeyOnFs } from "@/lib/ensure-gcloud-key";
+import { AUDIO_VOICE } from "@/lib/models";
 
 export const runtime = "nodejs";
 
@@ -22,8 +22,11 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "Text is required" }, { status: 400 });
     }
 
-    const voiceName = GAME_CONFIG.AUDIO.VOICE || "es-ES-Neural2-A";
-    const languageCode = voiceName.substring(0, 5); // e.g. "es-ES"
+    // Voice names look like "es-ES-Chirp3-HD-Zephyr"; the language code is the
+    // first two segments. Splitting keeps regional codes such as "es-419"
+    // intact, which a fixed-length substring would truncate.
+    const voiceName = AUDIO_VOICE;
+    const languageCode = voiceName.split("-").slice(0, 2).join("-");
 
     const requestPayload: protos.google.cloud.texttospeech.v1.ISynthesizeSpeechRequest =
       {

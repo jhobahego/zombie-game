@@ -3,6 +3,7 @@ import { generateText } from "ai"
 
 import { type NextRequest, NextResponse } from "next/server"
 
+import { IMAGE_MODEL } from "@/lib/models"
 import { GAME_PROMPTS } from "@/lib/prompts"
 import type { GenerateImageRequest } from "@/lib/types"
 
@@ -18,7 +19,7 @@ export async function POST(req: NextRequest) {
         const prompt = GAME_PROMPTS.GENERATE_IMAGE(imagePrompt)
 
         const { files } = await generateText({
-            model: google("gemini-2.5-flash-image-preview"),
+            model: google(IMAGE_MODEL),
             prompt,
             providerOptions: {
                 google: {
