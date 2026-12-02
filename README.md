@@ -5,16 +5,17 @@ App de historia interactiva con generación de texto, imágenes y audio (Gemini 
 ## Requisitos
 
 - Node 20+ y pnpm
-- Variables de entorno (no se versionan):
-  - `GOOGLE_CREDENTIALS` (JSON completo de la cuenta de servicio) **o** `GOOGLE_CREDENTIALS_BASE64` (mismo JSON en base64)
-  - `GEMINI_API_KEY`
-  - Opcional: `GOOGLE_API_KEY` si usas otros endpoints de Google
+- Variables de entorno (no se versionan; `.env.example` lista todas):
+  - `GOOGLE_API_KEY` para las rutas de texto e imagen
+  - `GOOGLE_CREDENTIALS` (JSON completo de la cuenta de servicio) **o** `GOOGLE_CREDENTIALS_BASE64` (mismo JSON en base64) para el audio
+  - Opcional: `GOOGLE_APPLICATION_CREDENTIALS` si preferís apuntar a un archivo existente
+  - Opcionales: `STORY_MODEL`, `IMAGE_MODEL` y `AUDIO_VOICE` para cambiar modelos y voz sin tocar código (defaults en `src/lib/models.ts`)
 
 Ejemplo de `.env.local` (no lo subas al repo):
 
 ```env
 GOOGLE_CREDENTIALS='{"type":"service_account",...}'
-GEMINI_API_KEY=tu_api_key
+GOOGLE_API_KEY=tu_api_key
 ```
 
 ## Desarrollo local
@@ -51,6 +52,7 @@ Notas de seguridad:
 ## Rutas y credenciales
 
 - Las rutas API usan runtime Node (`runtime = "nodejs"`).
+- Los IDs de modelo y la voz viven en `src/lib/models.ts` y se pueden pisar por variable de entorno. Si el proveedor retira un modelo, cambiá la variable y redeployá sin tocar fuente.
 - Antes de crear el cliente de Google TTS se escribe el JSON de la cuenta de servicio en `/tmp/gcloud-key.json` y se exporta `GOOGLE_APPLICATION_CREDENTIALS` automáticamente (helper `src/lib/ensure-gcloud-key.ts`).
 
 ## Scripts útiles
